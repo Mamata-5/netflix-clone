@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamFlix — Watch Anywhere</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Netflix+Sans:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-left">
+      <div class="logo">
+        <span class="logo-text">STREAMFLIX</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#movies">Movies</a></li>
+        <li><a href="#tvshows">TV Shows</a></li>
+        <li><a href="#new">New &amp; Popular</a></li>
+        <li><a href="#mylist">My List</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <button class="icon-btn" id="searchToggle" aria-label="Search">
+        <i class="fas fa-search"></i>
+      </button>
+      <div class="search-box" id="searchBox">
+        <input type="text" id="searchInput" placeholder="Titles, people, genres" />
+      </div>
+      <button class="icon-btn" aria-label="Notifications">
+        <i class="fas fa-bell"></i>
+      </button>
+      <div class="profile-menu">
+        <img src="https://api.dicebear.com/8.x/avataaars/svg?seed=Priya&backgroundColor=b6e3f4" class="avatar" alt="Profile" />
+        <i class="fas fa-caret-down"></i>
+        <div class="dropdown">
+          <a href="#"><i class="fas fa-user"></i> Priya Kumar</a>
+          <a href="#"><i class="fas fa-cog"></i> Account</a>
+          <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+          <hr />
+          <a href="#"><i class="fas fa-sign-out-alt"></i> Sign out</a>
+        </div>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1600&q=80" alt="Featured Show" class="hero-img" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badges">
+        <span class="badge badge-top10">🏆 #1 in India Today</span>
+        <span class="badge badge-rating">⭐ 9.2 / 10</span>
+      </div>
+      <h1 class="hero-title">Stranger Things</h1>
+      <p class="hero-desc">
+        When a young boy vanishes, a small town uncovers a mystery involving secret experiments,
+        terrifying supernatural forces, and one strange little girl.
+      </p>
+      <div class="hero-meta">
+        <span class="meta-item"><i class="fas fa-clock"></i> 4 Seasons</span>
+        <span class="meta-item"><i class="fas fa-film"></i> Sci-Fi · Horror</span>
+        <span class="meta-item"><i class="fas fa-certificate"></i> TV-14</span>
+      </div>
+      <div class="hero-buttons">
+        <button class="btn btn-play" onclick="playContent('Stranger Things')">
+          <i class="fas fa-play"></i> Play
+        </button>
+        <button class="btn btn-info" onclick="showModal('Stranger Things', 'When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces, and one strange little girl.', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800&q=80', '4 Seasons', '9.2')">
+          <i class="fas fa-info-circle"></i> More Info
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTENT ROWS ===== -->
+  <main class="content-area">
+
+    <!-- Trending -->
+    <section class="row-section" id="trending">
+      <h2 class="row-title"><span class="highlight">🔥</span> Trending Now</h2>
+      <div class="row-wrapper">
+        <button class="scroll-btn scroll-left" onclick="scrollRow('trending-row', -1)"><i class="fas fa-chevron-left"></i></button>
+        <div class="cards-row" id="trending-row"></div>
+        <button class="scroll-btn scroll-right" onclick="scrollRow('trending-row', 1)"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <!-- Movies -->
+    <section class="row-section" id="movies">
+      <h2 class="row-title"><span class="highlight">🎬</span> Popular Movies</h2>
+      <div class="row-wrapper">
+        <button class="scroll-btn scroll-left" onclick="scrollRow('movies-row', -1)"><i class="fas fa-chevron-left"></i></button>
+        <div class="cards-row" id="movies-row"></div>
+        <button class="scroll-btn scroll-right" onclick="scrollRow('movies-row', 1)"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <!-- TV Shows -->
+    <section class="row-section" id="tvshows">
+      <h2 class="row-title"><span class="highlight">📺</span> Top TV Shows</h2>
+      <div class="row-wrapper">
+        <button class="scroll-btn scroll-left" onclick="scrollRow('tvshows-row', -1)"><i class="fas fa-chevron-left"></i></button>
+        <div class="cards-row" id="tvshows-row"></div>
+        <button class="scroll-btn scroll-right" onclick="scrollRow('tvshows-row', 1)"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <!-- New & Popular -->
+    <section class="row-section" id="new">
+      <h2 class="row-title"><span class="highlight">✨</span> New &amp; Popular</h2>
+      <div class="row-wrapper">
+        <button class="scroll-btn scroll-left" onclick="scrollRow('new-row', -1)"><i class="fas fa-chevron-left"></i></button>
+        <div class="cards-row" id="new-row"></div>
+        <button class="scroll-btn scroll-right" onclick="scrollRow('new-row', 1)"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <!-- My List -->
+    <section class="row-section" id="mylist">
+      <h2 class="row-title"><span class="highlight">📋</span> My List</h2>
+      <div class="row-wrapper">
+        <button class="scroll-btn scroll-left" onclick="scrollRow('mylist-row', -1)"><i class="fas fa-chevron-left"></i></button>
+        <div class="cards-row" id="mylist-row">
+          <div class="empty-list">
+            <i class="fas fa-plus-circle"></i>
+            <p>Add shows &amp; movies to build your list</p>
+          </div>
+        </div>
+        <button class="scroll-btn scroll-right" onclick="scrollRow('mylist-row', 1)"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()"></div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close"><i class="fas fa-times"></i></button>
+    <div class="modal-hero">
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-hero-overlay"></div>
+      <div class="modal-hero-content">
+        <h2 id="modalTitle"></h2>
+        <div class="modal-actions">
+          <button class="btn btn-play" id="modalPlay" onclick="playContent('')"><i class="fas fa-play"></i> Play</button>
+          <button class="btn btn-icon" id="modalList" aria-label="Add to list"><i class="fas fa-plus"></i></button>
+          <button class="btn btn-icon" aria-label="Like"><i class="fas fa-thumbs-up"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-left">
+        <div class="modal-tags" id="modalTags"></div>
+        <p id="modalDesc"></p>
+      </div>
+      <div class="modal-right">
+        <p><strong>Genres:</strong> <span id="modalGenres"></span></p>
+        <p><strong>Rating:</strong> ⭐ <span id="modalRating"></span> / 10</p>
+        <p><strong>Duration:</strong> <span id="modalDuration"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== VIDEO PLAYER ===== -->
+  <div class="player-backdrop" id="playerBackdrop">
+    <div class="player-container">
+      <button class="player-close" onclick="closePlayer()" aria-label="Close player"><i class="fas fa-arrow-left"></i> Back to StreamFlix</button>
+      <div class="fake-player">
+        <div class="player-poster">
+          <img id="playerPoster" src="" alt="" />
+          <div class="player-overlay">
+            <div class="play-animation">
+              <i class="fas fa-play"></i>
+            </div>
+            <p id="playerTitle" class="player-title-text"></p>
+            <p class="player-note">🎬 Demo Player — Content streaming simulation</p>
+          </div>
+        </div>
+        <div class="player-controls">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+            <div class="progress-thumb" id="progressThumb"></div>
+          </div>
+          <div class="controls-row">
+            <div class="controls-left">
+              <button class="ctrl-btn" aria-label="Rewind"><i class="fas fa-backward"></i></button>
+              <button class="ctrl-btn play-pause" id="playPauseBtn" onclick="togglePlayPause()" aria-label="Play/Pause"><i class="fas fa-pause"></i></button>
+              <button class="ctrl-btn" aria-label="Forward"><i class="fas fa-forward"></i></button>
+              <div class="volume-control">
+                <button class="ctrl-btn" onclick="toggleMute()" aria-label="Mute"><i class="fas fa-volume-up" id="volumeIcon"></i></button>
+                <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="80" />
+              </div>
+              <span class="time-display" id="timeDisplay">00:12 / 45:00</span>
+            </div>
+            <div class="controls-right">
+              <button class="ctrl-btn" aria-label="Subtitles"><i class="fas fa-closed-captioning"></i></button>
+              <button class="ctrl-btn" aria-label="Settings"><i class="fas fa-cog"></i></button>
+              <button class="ctrl-btn" aria-label="Fullscreen"><i class="fas fa-expand"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="social-links">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-square"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+      <div class="footer-links">
+        <a href="#">Audio &amp; Subtitles</a>
+        <a href="#">Audio Description</a>
+        <a href="#">Help Centre</a>
+        <a href="#">Gift Cards</a>
+        <a href="#">Media Centre</a>
+        <a href="#">Investor Relations</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Cookie Preferences</a>
+        <a href="#">Corporate Information</a>
+      </div>
+      <button class="service-code-btn">Service Code</button>
+      <p class="footer-copy">&copy; 2024 StreamFlix. Built by <strong>Priya Kumar</strong>.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+
